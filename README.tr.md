@@ -2,6 +2,10 @@
 
 [English](README.md) | [Türkçe](README.tr.md)
 
+![OpenCore](https://img.shields.io/badge/OpenCore-1.0.8-blue?style=for-the-badge)
+![macOS](https://img.shields.io/badge/macOS-Sequoia%2015.8.1-brightgreen?style=for-the-badge)
+![SMBIOS](https://img.shields.io/badge/SMBIOS-MacBookPro15%2C2-lightgrey?style=for-the-badge)
+
 Acer Swift 3 SF314-56 (`Strongbow_WL`) için OpenCore 1.0.8 EFI dosyaları. macOS Sequoia 15.8.1 ve `MacBookPro15,2` SMBIOS ile kullanılıyor.
 
 <img src="assets/about-this-mac.jpg" alt="Acer Swift 3 SF314-56 Bu Mac Hakkında" width="350">

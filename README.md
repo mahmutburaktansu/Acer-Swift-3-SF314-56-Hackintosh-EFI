@@ -2,6 +2,10 @@
 
 [English](README.md) | [Türkçe](README.tr.md)
 
+![OpenCore](https://img.shields.io/badge/OpenCore-1.0.8-blue?style=for-the-badge)
+![macOS](https://img.shields.io/badge/macOS-Sequoia%2015.8.1-brightgreen?style=for-the-badge)
+![SMBIOS](https://img.shields.io/badge/SMBIOS-MacBookPro15%2C2-lightgrey?style=for-the-badge)
+
 OpenCore 1.0.8 EFI for the Acer Swift 3 SF314-56 (`Strongbow_WL`), running macOS Sequoia 15.8.1 with `MacBookPro15,2` SMBIOS.
 
 <img src="assets/about-this-mac.jpg" alt="About This Mac on Acer Swift 3 SF314-56" width="350">
