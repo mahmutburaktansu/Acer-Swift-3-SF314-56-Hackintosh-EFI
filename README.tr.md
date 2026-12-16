@@ -6,45 +6,45 @@
 ![macOS](https://img.shields.io/badge/macOS-Sequoia%2015.8.1-brightgreen?style=for-the-badge)
 ![SMBIOS](https://img.shields.io/badge/SMBIOS-MacBookPro15%2C2-lightgrey?style=for-the-badge)
 
-Acer Swift 3 SF314-56 (`Strongbow_WL`) için OpenCore 1.0.8 EFI dosyaları. macOS Sequoia 15.8.1 ve `MacBookPro15,2` SMBIOS ile kullanılıyor.
+Acer Swift 3 SF314-56, `Strongbow_WL` anakart için OpenCore 1.0.8 EFI dosyaları. macOS Sequoia 15.8.1 ve `MacBookPro15,2` SMBIOS ile kullanılıyor.
 
 <img src="assets/about-this-mac.jpg" alt="Acer Swift 3 SF314-56 Bu Mac Hakkında" width="350">
 
-Boot etmeden önce [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) ile kendinize yeni bir `MacBookPro15,2` SMBIOS üretip `EFI/OC/config.plist` içindeki `PlatformInfo > Generic` altındaki `SystemSerialNumber`, `MLB`, `SystemUUID` ve `ROM` alanlarını doldurun. Repodaki dosyada bu alanlar boş/yer tutucu olarak bırakıldı.
+Boot etmeden önce [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) ile kendinize yeni bir `MacBookPro15,2` SMBIOS üretip `EFI/OC/config.plist` içindeki `PlatformInfo > Generic` altındaki `SystemSerialNumber`, `MLB`, `SystemUUID` ve `ROM` alanlarını doldurun. Repodaki dosyada bu alanlar yer tutucu olarak bırakıldı.
 
 ## Donanım
 
 | Bileşen | Model |
 | :--- | :--- |
-| Laptop | Acer Swift 3 SF314-56 (`Strongbow_WL`) |
-| İşlemci | Intel Core i3-8145U (Whiskey Lake, 2C/4T) |
-| Grafik | Intel UHD Graphics 620 (2048 MB) |
+| Laptop | Acer Swift 3 SF314-56, `Strongbow_WL` |
+| İşlemci | Intel Core i3-8145U Whiskey Lake, 2C/4T |
+| Grafik | Intel UHD Graphics 620, 2048 MB |
 | Bellek | 12 GB DDR4 2400 MHz |
-| Ses | Realtek ALC256 (`alcid=66`) |
+| Ses | Realtek ALC256, `alcid=66` |
 | Wi-Fi / Bluetooth | Intel Wireless-AC 9560 CNVi |
-| Touchpad | ELAN0504 (I2C) |
-| Depolama | NVMe SSD (`NVMeFix.kext`, TRIM açık) |
+| Touchpad | ELAN0504 I2C |
+| Depolama | NVMe SSD, `NVMeFix.kext` ile TRIM açık |
 | macOS / OpenCore | Sequoia 15.8.1 / OpenCore 1.0.8 |
 
 ## Durum
 
 Çalışanlar:
-- Intel UHD 620 grafik hızlandırma (`AAPL,ig-platform-id = 00009B3E`), Apple GuC firmware (`igfxfw=2`), ekran parlaklığı ve kısayol tuşları (`SSDT-PNLF`, `BrightnessKeys.kext`), HDMI port tipi (`con1` ve `con2` için `00080000`)
-- `SSDT-PLUG`, `CPUFriend.kext` ve `CPUFriendDataProvider.kext` ile işlemci güç yönetimi (boşta 800 MHz LFM, `0x80` EPP, 3.9 GHz turbo)
-- `USBMap.kext` ile USB port haritası (14 port; `HS07` kamera ve `HS10` Bluetooth dahili `255` olarak ayarlı) ve `SSDT-USBX.aml` (2100 mA limit)
-- SMBus ve MCHC (`SSDT-SBUS-MCHC.aml`), AWAC, EC, PMC ve HPET yamaları
-- `VoodooI2C` ve `VoodooI2CHID` ile çoklu parmak touchpad (bu anakartta GPIO modu kastığı için `-vi2c-force-polling` kullanılıyor) ve `VoodooPS2Controller` ile klavye
-- Hoparlör, kulaklık girişi ve dahili mikrofon (`AppleALC`, `alcid=66`)
-- `itlwm.kext` ile Wi-Fi ([HeliPort](https://github.com/OpenIntelWireless/HeliPort/releases) gerekli), `IntelBluetoothFirmware`, `IntelBTPatcher` ve `BlueToolFixup` ile Bluetooth
-- Pil yüzdesi (`SMCBatteryManager`) ve uyku/uyanma
+- `AAPL,ig-platform-id = 00009B3E` ile Intel UHD 620 grafik hızlandırma, `igfxfw=2` ile Apple GuC firmware, `SSDT-PNLF` ve `BrightnessKeys.kext` ile ekran parlaklığı tuşları, `con1` ve `con2` için `00080000` HDMI port tipi
+- `SSDT-PLUG`, `CPUFriend.kext` ve `CPUFriendDataProvider.kext` ile boşta 800 MHz LFM, `0x80` EPP ve 3.9 GHz turbo işlemci güç yönetimi
+- `USBMap.kext` ile 14 portluk USB haritası, `HS07` kamera ve `HS10` Bluetooth dahili `255` tipinde, ayrıca 2100 mA akım limiti için `SSDT-USBX.aml`
+- `SSDT-SBUS-MCHC.aml` ile SMBus ve MCHC, ayrıca AWAC, EC, PMC ve HPET yamaları
+- `VoodooI2C` ve `VoodooI2CHID` ile çoklu parmak touchpad, bu anakartta GPIO modu kastığı için `-vi2c-force-polling` aktif, ayrıca `VoodooPS2Controller` ile klavye
+- `AppleALC` ve `alcid=66` ile hoparlör, kulaklık girişi ve dahili mikrofon
+- `itlwm.kext` ve [HeliPort](https://github.com/OpenIntelWireless/HeliPort/releases) ile Wi-Fi, `IntelBluetoothFirmware`, `IntelBTPatcher` ve `BlueToolFixup` ile Bluetooth
+- `SMCBatteryManager` ile pil yüzdesi ve uyku/uyanma
 
 Çalışmayanlar:
-- AirDrop, Handoff ve Continuity (`itlwm` ile Intel Wi-Fi kısıtlaması)
+- `itlwm` kaynaklı Intel Wi-Fi kısıtlaması nedeniyle AirDrop, Handoff ve Continuity
 - Parmak izi okuyucu
 
 ## BIOS ayarları
 
-- Touchpad: `I2C` / `Advanced` (`Basic` yapılırsa çoklu parmak hareketleri çalışmaz)
+- Touchpad: `I2C` / `Advanced`, çünkü `Basic` yapılırsa çoklu parmak hareketleri çalışmaz
 - SATA Mode: `AHCI`
 - Secure Boot: `Disabled`
 - Fast Boot: `Disabled`

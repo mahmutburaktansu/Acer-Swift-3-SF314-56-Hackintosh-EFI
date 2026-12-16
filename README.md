@@ -6,45 +6,45 @@
 ![macOS](https://img.shields.io/badge/macOS-Sequoia%2015.8.1-brightgreen?style=for-the-badge)
 ![SMBIOS](https://img.shields.io/badge/SMBIOS-MacBookPro15%2C2-lightgrey?style=for-the-badge)
 
-OpenCore 1.0.8 EFI for the Acer Swift 3 SF314-56 (`Strongbow_WL`), running macOS Sequoia 15.8.1 with `MacBookPro15,2` SMBIOS.
+OpenCore 1.0.8 EFI for the Acer Swift 3 SF314-56, `Strongbow_WL` board, running macOS Sequoia 15.8.1 with `MacBookPro15,2` SMBIOS.
 
 <img src="assets/about-this-mac.jpg" alt="About This Mac on Acer Swift 3 SF314-56" width="350">
 
-Before booting, generate your own `MacBookPro15,2` SMBIOS values with [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) and fill in `SystemSerialNumber`, `MLB`, `SystemUUID`, and `ROM` under `PlatformInfo > Generic` in `EFI/OC/config.plist`. They are left blank/placeholder in this repo.
+Before booting, generate your own `MacBookPro15,2` SMBIOS values with [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) and fill in `SystemSerialNumber`, `MLB`, `SystemUUID`, and `ROM` under `PlatformInfo > Generic` in `EFI/OC/config.plist`. They are left as placeholders in this repo.
 
 ## Hardware
 
 | Component | Spec |
 | :--- | :--- |
-| Laptop | Acer Swift 3 SF314-56 (`Strongbow_WL`) |
-| CPU | Intel Core i3-8145U (Whiskey Lake, 2C/4T) |
-| Graphics | Intel UHD Graphics 620 (2048 MB) |
+| Laptop | Acer Swift 3 SF314-56, `Strongbow_WL` |
+| CPU | Intel Core i3-8145U Whiskey Lake, 2C/4T |
+| Graphics | Intel UHD Graphics 620, 2048 MB |
 | RAM | 12 GB DDR4 2400 MHz |
-| Audio | Realtek ALC256 (`alcid=66`) |
+| Audio | Realtek ALC256, `alcid=66` |
 | Wi-Fi / Bluetooth | Intel Wireless-AC 9560 CNVi |
-| Touchpad | ELAN0504 (I2C) |
-| Storage | NVMe SSD (`NVMeFix.kext`, TRIM enabled) |
+| Touchpad | ELAN0504 I2C |
+| Storage | NVMe SSD with `NVMeFix.kext`, TRIM enabled |
 | macOS / OpenCore | Sequoia 15.8.1 / OpenCore 1.0.8 |
 
 ## Status
 
 Working:
-- Intel UHD 620 acceleration (`AAPL,ig-platform-id = 00009B3E`), Apple GuC firmware (`igfxfw=2`), backlight and brightness keys (`SSDT-PNLF`, `BrightnessKeys.kext`), HDMI connector type (`00080000` on `con1` and `con2`)
-- CPU power management via `SSDT-PLUG`, `CPUFriend.kext`, and `CPUFriendDataProvider.kext` (800 MHz LFM, `0x80` EPP, 3.9 GHz turbo)
-- USB ports mapped with `USBMap.kext` (14 ports total; webcam on `HS07` and Bluetooth on `HS10` set to internal `255`) and `SSDT-USBX.aml` (2100 mA limits)
-- SMBus and MCHC (`SSDT-SBUS-MCHC.aml`), AWAC, EC, PMC, and HPET fixes
-- Multi-touch trackpad via `VoodooI2C` and `VoodooI2CHID` (uses `-vi2c-force-polling`, since GPIO interrupt mode lags on this board) and keyboard via `VoodooPS2Controller`
-- Speakers, headphone jack, and internal mic (`AppleALC`, `alcid=66`)
-- Wi-Fi with `itlwm.kext` (requires [HeliPort](https://github.com/OpenIntelWireless/HeliPort/releases)) and Bluetooth with `IntelBluetoothFirmware`, `IntelBTPatcher`, and `BlueToolFixup`
-- Battery readout (`SMCBatteryManager`) and sleep/wake
+- Intel UHD 620 acceleration with `AAPL,ig-platform-id = 00009B3E`, Apple GuC firmware via `igfxfw=2`, backlight and brightness keys with `SSDT-PNLF` and `BrightnessKeys.kext`, and HDMI connector type `00080000` on `con1` and `con2`
+- CPU power management via `SSDT-PLUG`, `CPUFriend.kext`, and `CPUFriendDataProvider.kext` with 800 MHz LFM, `0x80` EPP, and 3.9 GHz turbo
+- USB ports mapped with `USBMap.kext` across 14 ports, with the webcam on `HS07` and Bluetooth on `HS10` set to internal type `255`, plus `SSDT-USBX.aml` for 2100 mA power limits
+- SMBus and MCHC via `SSDT-SBUS-MCHC.aml`, along with AWAC, EC, PMC, and HPET fixes
+- Multi-touch trackpad via `VoodooI2C` and `VoodooI2CHID` with `-vi2c-force-polling`, since GPIO interrupt mode lags on this board, plus keyboard via `VoodooPS2Controller`
+- Speakers, headphone jack, and internal mic via `AppleALC` with `alcid=66`
+- Wi-Fi via `itlwm.kext` with [HeliPort](https://github.com/OpenIntelWireless/HeliPort/releases), and Bluetooth via `IntelBluetoothFirmware`, `IntelBTPatcher`, and `BlueToolFixup`
+- Battery readout via `SMCBatteryManager` and sleep/wake
 
 Not working:
-- AirDrop, Handoff, and Continuity (Intel Wi-Fi limitation with `itlwm`)
+- AirDrop, Handoff, and Continuity due to Intel Wi-Fi limitations with `itlwm`
 - Fingerprint reader
 
 ## BIOS settings
 
-- Touchpad: `I2C` / `Advanced` (switching to `Basic` disables multi-touch gestures)
+- Touchpad: `I2C` / `Advanced`, because switching to `Basic` disables multi-touch gestures
 - SATA Mode: `AHCI`
 - Secure Boot: `Disabled`
 - Fast Boot: `Disabled`
