@@ -1,87 +1,61 @@
-# Acer Swift 3 SF314-56 — OpenCore Hackintosh EFI
+# Acer Swift 3 SF314-56 Hackintosh EFI
 
-<p align="center">
-  <a href="README.md">🇬🇧 English</a> &nbsp;|&nbsp; <strong>🇹🇷 Türkçe</strong>
-</p>
+[English](README.md) | [Türkçe](README.tr.md)
 
-<p align="center">
-  <img src="https://img.shields.io/badge/OpenCore-1.0.8-blue?style=for-the-badge" alt="OpenCore 1.0.8" />
-  <img src="https://img.shields.io/badge/macOS-Sequoia%2015.8.1-brightgreen?style=for-the-badge" alt="macOS Sequoia 15.8.1" />
-  <img src="https://img.shields.io/badge/SMBIOS-MacBookPro15%2C2-lightgrey?style=for-the-badge" alt="SMBIOS MacBookPro15,2" />
-</p>
+Acer Swift 3 SF314-56 (`Strongbow_WL`) için OpenCore 1.0.8 EFI dosyaları. macOS Sequoia 15.8.1 ve `MacBookPro15,2` SMBIOS ile kullanılıyor.
 
-<p align="center">
-  <img src="assets/about-this-mac.jpg" alt="Bu Mac Hakkında - Acer Swift 3 SF314-56 üzerinde macOS Sequoia 15.8.1" width="360" />
-</p>
+<img src="assets/about-this-mac.jpg" alt="Acer Swift 3 SF314-56 Bu Mac Hakkında" width="350">
 
-**Acer Swift 3 SF314-56** (`Strongbow_WL`) için hazırlanmış, günlük kullanıma uygun, temiz ve test edilmiş **OpenCore 1.0.8** EFI paketi. **macOS Sequoia 15.8.1** üzerinde doğrulanmıştır.
+Boot etmeden önce [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) ile kendinize yeni bir `MacBookPro15,2` SMBIOS üretip `EFI/OC/config.plist` içindeki `PlatformInfo > Generic` altındaki `SystemSerialNumber`, `MLB`, `SystemUUID` ve `ROM` alanlarını doldurun. Repodaki dosyada bu alanlar boş/yer tutucu olarak bırakıldı.
 
-> [!IMPORTANT]
-> **Sistemi başlatmadan önce kendi SMBIOS bilgilerinizi oluşturun!**
-> Gizlilik ve Apple ID güvenliği nedeniyle `EFI/OC/config.plist` içindeki kişisel kimlik bilgileri (`SystemSerialNumber`, `MLB`, `SystemUUID`, `ROM`) temizlenmiştir.
-> Boot etmeden veya iCloud/iMessage/FaceTime'a giriş yapmadan önce [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) ile **`MacBookPro15,2`** için yeni değerler üretip `PlatformInfo → Generic` altına girin.
+## Donanım
 
----
-
-## Donanım Özellikleri
-
-| Bileşen | Detay |
+| Bileşen | Model |
 | :--- | :--- |
-| **Model** | Acer Swift 3 SF314-56 (Anakart: `Strongbow_WL`) |
-| **İşlemci** | Intel Core i3-8145U (Whiskey Lake, 2 Çekirdek / 4 İzlek, 3.9 GHz Turbo) |
-| **Ekran Kartı** | Intel UHD Graphics 620 (2048 MB, `AAPL,ig-platform-id = 00009B3E`, `igfxfw=2`) |
-| **Bellek** | 12 GB DDR4 2400 MHz |
-| **Ses** | Realtek ALC256 (`AppleALC`, `alcid=66`) |
-| **Wi-Fi / Bluetooth** | Intel Wireless-AC 9560 CNVi (`itlwm` + HeliPort / `IntelBluetoothFirmware` + `BlueToolFixup`) |
-| **Touchpad** | ELAN0504 I2C (`VoodooI2C` + `VoodooI2CHID`, `-vi2c-force-polling`) |
-| **Depolama** | NVMe SSD (`NVMeFix.kext`, TRIM aktif) |
-| **SMBIOS** | `MacBookPro15,2` |
+| Laptop | Acer Swift 3 SF314-56 (`Strongbow_WL`) |
+| İşlemci | Intel Core i3-8145U (Whiskey Lake, 2C/4T) |
+| Grafik | Intel UHD Graphics 620 (2048 MB) |
+| Bellek | 12 GB DDR4 2400 MHz |
+| Ses | Realtek ALC256 (`alcid=66`) |
+| Wi-Fi / Bluetooth | Intel Wireless-AC 9560 CNVi |
+| Touchpad | ELAN0504 (I2C) |
+| Depolama | NVMe SSD (`NVMeFix.kext`, TRIM açık) |
+| macOS / OpenCore | Sequoia 15.8.1 / OpenCore 1.0.8 |
 
----
+## Durum
 
-## Çalışan Özellikler
+Çalışanlar:
+- Intel UHD 620 grafik hızlandırma (`AAPL,ig-platform-id = 00009B3E`), Apple GuC firmware (`igfxfw=2`), ekran parlaklığı ve kısayol tuşları (`SSDT-PNLF`, `BrightnessKeys.kext`), HDMI port tipi (`con1` ve `con2` için `00080000`)
+- `SSDT-PLUG`, `CPUFriend.kext` ve `CPUFriendDataProvider.kext` ile işlemci güç yönetimi (boşta 800 MHz LFM, `0x80` EPP, 3.9 GHz turbo)
+- `USBMap.kext` ile USB port haritası (14 port; `HS07` kamera ve `HS10` Bluetooth dahili `255` olarak ayarlı) ve `SSDT-USBX.aml` (2100 mA limit)
+- SMBus ve MCHC (`SSDT-SBUS-MCHC.aml`), AWAC, EC, PMC ve HPET yamaları
+- `VoodooI2C` ve `VoodooI2CHID` ile çoklu parmak touchpad (bu anakartta GPIO modu kastığı için `-vi2c-force-polling` kullanılıyor) ve `VoodooPS2Controller` ile klavye
+- Hoparlör, kulaklık girişi ve dahili mikrofon (`AppleALC`, `alcid=66`)
+- `itlwm.kext` ile Wi-Fi ([HeliPort](https://github.com/OpenIntelWireless/HeliPort/releases) gerekli), `IntelBluetoothFirmware`, `IntelBTPatcher` ve `BlueToolFixup` ile Bluetooth
+- Pil yüzdesi (`SMCBatteryManager`) ve uyku/uyanma
 
-- **Tam Grafik Hızlandırma & Akıcı Arayüz:** Intel UHD 620 Metal hızlandırma, Apple GuC donanım zamanlayıcısı (`igfxfw=2`), parlaklık kontrolü ve kısayol tuşları (`SSDT-PNLF` + `BrightnessKeys.kext`), harici HDMI çıkış yaması (`con1`/`con2` → `00080000`).
-- **İşlemci Güç Yönetimi:** Yerel XCPM + HWP (`SSDT-PLUG`) ile birlikte `CPUFriend` + `CPUFriendDataProvider` sayesinde boşta **800 MHz** taban hızı ve **Dengeli EPP (`0x80`)** profili (tam **3.9 GHz Turbo** korunur).
-- **USB Port Haritası & Güç:** 15 port sınırına uygun özel `USBMap.kext` (14 port); dahili HD WebCam (`HS07`) ve Intel Bluetooth (`HS10`) dahili (`UsbConnector=255`) olarak tanımlı, ayrıca `SSDT-USBX.aml` (2100 mA akım limitleri).
-- **Anakart Aygıtları:** Yerel AppleSMBus ve MCHC (`SSDT-SBUS-MCHC.aml`), AWAC/RTC (`SSDT-AWAC.aml`), EC (`SSDT-EC.aml`), PMC (`SSDT-PMC.aml`) ve HPET/IRQ yamaları (`SSDT-HPET.aml`).
-- **Touchpad & Klavye:** `VoodooI2C` (`-vi2c-force-polling`) ile tam çoklu parmak trackpad hareketleri ve `VoodooPS2Controller` ile klavye.
-- **Ses:** Dahili hoparlör, kulaklık girişi ve dahili mikrofon (`AppleALC`, `alcid=66`).
-- **Wi-Fi & Bluetooth:** `itlwm.kext` ile stabil Wi-Fi ([HeliPort](https://github.com/OpenIntelWireless/HeliPort/releases) gerektirir); `IntelBluetoothFirmware`, `IntelBTPatcher` ve `BlueToolFixup` ile doğal Bluetooth.
-- **Pil & Uyku/Uyanma:** Pil yüzdesi takibi (`SMCBatteryManager`) ve önerilen `pmset` ayarlarıyla sorunsuz uyku/uyanma.
+Çalışmayanlar:
+- AirDrop, Handoff ve Continuity (`itlwm` ile Intel Wi-Fi kısıtlaması)
+- Parmak izi okuyucu
 
-### Notlar / Kısıtlamalar
-- **AirDrop / Continuity / Handoff:** Intel Wi-Fi (`itlwm`) ile desteklenmez.
-- **Parmak İzi Okuyucu:** macOS üzerinde çalışmaz.
+## BIOS ayarları
 
----
+- Touchpad: `I2C` / `Advanced` (`Basic` yapılırsa çoklu parmak hareketleri çalışmaz)
+- SATA Mode: `AHCI`
+- Secure Boot: `Disabled`
+- Fast Boot: `Disabled`
 
-## Gerekli BIOS Ayarları
+## Kurulum notları
 
-- **Touchpad:** `I2C` / `Advanced` *(`Basic` / PS2 yapmayın, yoksa çoklu parmak hareketleri çalışmaz)*
-- **SATA Mode:** `AHCI`
-- **Secure Boot:** `Disabled`
-- **Fast Boot:** `Disabled`
-
----
-
-## Kurulum & Kurulum Sonrası Adımlar
-
-1. [**Releases**](../../releases) sayfasından güncel `EFI.zip` paketini indirin (veya bu repoyu klonlayın).
-2. `EFI/OC/config.plist` dosyasını ProperTree veya OpenCore Auxiliary Tools ile açıp [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) ile ürettiğiniz **`MacBookPro15,2`** değerlerini (`SystemSerialNumber`, `MLB`, `SystemUUID`, `ROM`) girin.
-3. Wi-Fi ağlarına bağlanmak için [HeliPort](https://github.com/OpenIntelWireless/HeliPort/releases) uygulamasını kurun.
-4. Sorunsuz uyku için Terminal'de önerilen güç ayarlarını uygulayın:
+1. [Releases](../../releases) sayfasından zip dosyasını indirin ya da repoyu klonlayın.
+2. `EFI/OC/config.plist` dosyasını açıp GenSMBIOS ile ürettiğiniz `MacBookPro15,2` seri numarası, MLB, UUID ve ROM değerlerini girin.
+3. Wi-Fi ağlarına bağlanmak için [HeliPort](https://github.com/OpenIntelWireless/HeliPort/releases) kurun.
+4. Hibernation ve gereksiz uyanma ayarlarını kapatmak için Terminal'de şu komutu çalıştırın:
    ```bash
    sudo pmset -a hibernatemode 0 standby 0 autopoweroff 0 proximitywake 0 tcpkeepalive 0 powernap 0
    ```
-5. **Akıcı YouTube / Tarayıcı Videoları:** Intel UHD 620, H.264 videoları donanımdan çözer ancak AV1 için donanım desteği yoktur. Tarayıcınıza **enhanced-h264ify** eklentisini kurup VP8/VP9/AV1'i engellemeniz önerilir.
+5. YouTube izlerken işlemciye yük binmemesi için tarayıcıya `enhanced-h264ify` eklentisini kurup VP8/VP9/AV1 kodeklerini engelleyin; UHD 620 H.264 videoyu donanımdan çözer.
 
----
+## Katkısı olan projeler
 
-## Teşekkürler
-
-- OpenCore, Lilu, VirtualSMC, WhateverGreen, AppleALC, CPUFriend, NVMeFix ve BrightnessKeys için [Acidanthera](https://github.com/acidanthera)
-- OpenCore kurulum rehberleri için [Dortania](https://dortania.github.io/OpenCore-Install-Guide/)
-- `itlwm`, HeliPort ve `IntelBluetoothFirmware` için [OpenIntelWireless](https://github.com/OpenIntelWireless)
-- I2C touchpad desteği için [VoodooI2C](https://github.com/VoodooI2C/VoodooI2C)
-- `USBMap` ve `GenSMBIOS` için [CorpNewt](https://github.com/corpnewt)
+[Acidanthera](https://github.com/acidanthera), [Dortania](https://dortania.github.io/OpenCore-Install-Guide/), [OpenIntelWireless](https://github.com/OpenIntelWireless), [VoodooI2C](https://github.com/VoodooI2C/VoodooI2C) ve [CorpNewt](https://github.com/corpnewt).
