@@ -29,7 +29,7 @@ Before booting, generate your own `MacBookPro15,2` SMBIOS values with [GenSMBIOS
 ## Status
 
 Working:
-- Intel UHD 620 acceleration with `AAPL,ig-platform-id = 00009B3E`, Apple GuC firmware via `igfxfw=2`, backlight and brightness keys with `SSDT-PNLF` and `BrightnessKeys.kext`, and HDMI connector type `00080000` on `con1` and `con2`
+- Intel UHD 620 acceleration with `AAPL,ig-platform-id = 00009B3E`, RPS clock control via `igfxrpsc=1`, backlight and brightness keys with `SSDT-PNLF` and `BrightnessKeys.kext`, and HDMI connector type `00080000` on `con1` and `con2`. Apple GuC `igfxfw=2` is intentionally omitted because it causes S3 sleep/wake black screens on this board.
 - CPU power management via `SSDT-PLUG`, `CPUFriend.kext`, and `CPUFriendDataProvider.kext` with 800 MHz LFM, `0x80` EPP, and 3.9 GHz turbo
 - USB ports mapped with `USBMap.kext` across 14 ports, with the webcam on `HS07` and Bluetooth on `HS10` set to internal type `255`, plus `SSDT-USBX.aml` for 2100 mA power limits
 - SMBus and MCHC via `SSDT-SBUS-MCHC.aml`, along with AWAC, EC, PMC, and HPET fixes

@@ -29,7 +29,7 @@ Boot etmeden önce [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) ile kendin
 ## Durum
 
 Çalışanlar:
-- `AAPL,ig-platform-id = 00009B3E` ile Intel UHD 620 grafik hızlandırma, `igfxfw=2` ile Apple GuC firmware, `SSDT-PNLF` ve `BrightnessKeys.kext` ile ekran parlaklığı tuşları, `con1` ve `con2` için `00080000` HDMI port tipi
+- `AAPL,ig-platform-id = 00009B3E` ile Intel UHD 620 grafik hızlandırma, `igfxrpsc=1` ile GPU RPS saat kontrolü, `SSDT-PNLF` ve `BrightnessKeys.kext` ile ekran parlaklığı tuşları, `con1` ve `con2` için `00080000` HDMI port tipi. Apple GuC `igfxfw=2` bu anakartta S3 uyku dönüşünde siyah ekrana yol açtığı için kapalı bırakıldı.
 - `SSDT-PLUG`, `CPUFriend.kext` ve `CPUFriendDataProvider.kext` ile boşta 800 MHz LFM, `0x80` EPP ve 3.9 GHz turbo işlemci güç yönetimi
 - `USBMap.kext` ile 14 portluk USB haritası, `HS07` kamera ve `HS10` Bluetooth dahili `255` tipinde, ayrıca 2100 mA akım limiti için `SSDT-USBX.aml`
 - `SSDT-SBUS-MCHC.aml` ile SMBus ve MCHC, ayrıca AWAC, EC, PMC ve HPET yamaları

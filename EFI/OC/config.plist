@@ -1571,7 +1571,7 @@
 				AAAAAAAAAAAAAAAAAAA=
 				</data>
 				<key>boot-args</key>
-				<string>alcid=66 -vi2c-force-polling igfxfw=2 keepsyms=1 debug=0x100</string>
+				<string>alcid=66 -vi2c-force-polling igfxrpsc=1 keepsyms=1 debug=0x100</string>
 				<key>csr-active-config</key>
 				<data>
 				AAAAAA==
